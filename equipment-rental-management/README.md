@@ -2,7 +2,7 @@
 
 A small Flask REST API for tracking equipment, renters, and rentals. Data is
 stored **in memory** (plain Python objects, no database) and is reset every
-time the app restarts — this project is meant to run before you've covered
+time the app restarts. This project is meant to run before you've covered
 databases.
 
 ## Setup
@@ -29,7 +29,7 @@ check equipment in/out:
 | Renters | `/ui/renters` |
 | Rentals | `/ui/rentals` |
 
-This UI is separate from the JSON API below — it's there so you can see the
+This UI is separate from the JSON API below. It's there so you can see the
 app working without a REST client, and calls the same in-memory store.
 
 ## Entities
@@ -60,6 +60,32 @@ completes|
 ## Tests
 
 ```bash
-pytest
+pytest --ignore=tests/e2e
 ```
 
+## End-to-end tests
+
+Prerequisites: Python 3.12 and Docker Desktop.
+
+```bash
+pip install -r requirements.txt
+python -m playwright install chromium
+python run.py
+```
+
+In a second terminal:
+
+```bash
+python -m pytest tests/e2e -v --headed
+```
+
+## Docker
+
+```bash
+docker build -t cisc327-a4 .
+docker run --rm -p 5000:5000 cisc327-a4
+```
+
+The app is exposed on port 5000 at http://localhost:5000. Stop it with Ctrl+C,
+or run `docker stop <container-id>` from another terminal. Data is stored in
+memory, so it is lost when the container stops.
