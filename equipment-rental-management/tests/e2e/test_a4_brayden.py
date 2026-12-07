@@ -1,7 +1,7 @@
 import re
 from playwright.sync_api import Playwright, sync_playwright, expect, Page
 
-def test_remove_equipment_success(page : Page) -> None:
+def test_remove_renter_success(page : Page) -> None:
 
     #add renter process
     page.goto("http://localhost:5000/")
